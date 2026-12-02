@@ -30,6 +30,7 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/tools/* | timeline.py (voice words → timeline), sheet.py (contact sheets), align.py, sbs.py |
 
 Cloud sandbox (no GPU, no Chrome download): `VIDEO=<id> REMOTION_LOOK=full node src/engine/tools/cloud_stills.mjs <outDir> 0-600/15` renders stills with the local Chromium (~4 s per preview frame).
+Cloud **video** render: add `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle --concurrency=1`. With software GL (swangle) and several tabs, ~10 % of frames come out tiled into 3 repeated bands (measured: 11/100 frames at concurrency 4, 0/100 at 1). Stills are not affected.
 Gates for another video: `VIDEO=<id> npm run gates`.
 ENGINE v2.1: story `FLOOR_AT` (solids.ts) + `LIGHT_K` (look.ts), `air` people, house kit + shadow, actions run/ready/jump/reach/scared.
 
