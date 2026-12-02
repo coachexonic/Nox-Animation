@@ -16,7 +16,7 @@ import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
-import {SUBS} from '@story/subs';   // v2.1: translated captions (null = voice words)
+import {SUBS, CAPTIONS, WATERMARK} from '@story/subs';   // v2.1: translated captions (null = voice words)
 import {INTERIOR, LIGHT_K} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
@@ -176,6 +176,14 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   );
 };
 
+// ---------- watermark (v2.1): small, soft, see-through, centred low; never covers the action ----------
+const Watermark: React.FC<{text: string; width: number; height: number}> = ({text, width, height}) => {
+  const k = width / 1080;
+  return (<div style={{position: 'absolute', left: 0, right: 0, top: height * 0.86, textAlign: 'center', pointerEvents: 'none',
+    fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 46 * k, letterSpacing: 2 * k, color: 'rgba(255,255,255,0.34)',
+    filter: `blur(${1.4 * k}px)`, textShadow: `0 0 ${10 * k}px rgba(0,0,0,0.25)`}}>{text}</div>);
+};
+
 // ---------- main ----------
 const fontsReady = typeof document !== 'undefined' ? document.fonts.load('400 80px "Archivo Black"').then(() => document.fonts.ready) : Promise.resolve();
 /** the composition every video renders (story = @story) */
@@ -212,7 +220,8 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </ThreeCanvas>
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
-      <Caption f={f} width={width} height={height} />
+      {CAPTIONS && <Caption f={f} width={width} height={height} />}
+      {WATERMARK && <Watermark text={WATERMARK} width={width} height={height} />}
     </AbsoluteFill>
   );
 };
