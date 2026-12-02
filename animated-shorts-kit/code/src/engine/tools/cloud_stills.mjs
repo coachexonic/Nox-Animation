@@ -13,7 +13,8 @@ const webpackOverride = (c) => {
 };
 const exe = process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), webpackOverride});
-const opts = {browserExecutable: exe, chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 600000, inputProps: {}};
+const inputProps = process.env.EXP ? {exp: process.env.EXP} : {};
+const opts = {browserExecutable: exe, chromiumOptions: {gl: 'swangle'}, timeoutInMilliseconds: 600000, inputProps};
 const composition = await selectComposition({serveUrl, id, ...opts});
 for (const f of frames) {
   const t = Date.now();

@@ -145,7 +145,8 @@ void main() {
     vec2 suv = vUv + vec2(cos(a), sin(a)) * rr / resAO;
     float zs = zAt(suv); vec3 v = vpos(suv, zs) - P;
     float vv = dot(v, v), vn = dot(v, N);
-    occ += max(0.0, vn - bias * z) * inversesqrt(vv + 1e-4) * max(0.0, 1.0 - vv / (radius * radius));
+    occ += max(0.0, vn - bias * z) * inversesqrt(vv + 1e-4) * max(0.0, 1.0 - vv / (radius * radius))
+         * (1.0 - smoothstep(0.08, 0.2, z - zs));   // v2.1 fix: a sample far IN FRONT (a character card before a wall) is not a contact occluder -> no dark halo
   }
   gl_FragColor = vec4(vec3(clamp(1.0 - occ / float(TAPS) * (mode > 2.5 ? 12.0 : gain), 0.0, 1.0)), 1.0);
 }`;
