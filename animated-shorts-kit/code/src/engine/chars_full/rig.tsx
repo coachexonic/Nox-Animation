@@ -9,7 +9,8 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave'
+  | 'run' | 'ready' | 'jump' | 'reach' | 'scared';   // ENGINE v2.1 (02_lights_out): sprint, sprinter crouch at a switch, tuck jump, hand up to a switch, trembling
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -18,6 +19,8 @@ export type PersonP = {
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
+  /** ENGINE v2.1: airborne (jump) - the FLOOR gate skips this person; p[1] is the height of the feet */
+  air?: boolean;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -234,6 +237,39 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.y = 0.09 * Math.sin(Math.PI * cl(c.lf / 9)) * (c.lf < 9 ? 1 : 0); p.sq = 1 + 0.06 * Math.sin(Math.PI * cl(c.lf / 9));
     p.lookY = 0.015; p.look = 0.4; p.brow = 0.015; p.hat = 0.03 * Math.sin(Math.PI * cl((c.lf - 4) / 8));
     return p;
+  },
+  // ---- ENGINE v2.1 (02_lights_out) ----
+  run: (c) => {   // sprint: long stride, pumping bent arms, strong forward lean, big bounce
+    const pace = c.pace * 1.9, p = walk(c, 1.45, pace), ph = TAU * pace * c.t + c.s * 2;
+    if (c.view === 'side') { p.aR = [-0.95 * Math.sin(ph - 0.3), 1.35, 0]; p.aL = [0.95 * Math.sin(ph - 0.3), 1.35, 0]; p.lean = 0.24; p.hd = -0.06 - 0.03 * Math.sin(2 * ph); }
+    else { p.aR = [0.3 + 0.25 * Math.sin(ph), 1.2, 0]; p.aL = [0.3 - 0.25 * Math.sin(ph), 1.2, 0]; }
+    p.y *= 2.2; p.hL = p.hR = 'fist'; return p;
+  },
+  ready: (c) => {   // sprinter crouch, one arm reaching back/up to a light switch, trembling
+    const p = idle(c), e = sm(c.lf / 8), tr = 0.006 * Math.sin(c.f * 1.9 + c.s);
+    if (c.view === 'side') {
+      p.lean = 0.3 * e; p.lL = [0.45 * e, -0.75 * e, 0.25 * e, 0]; p.lR = [-0.35 * e, -0.3 * e, 0, 0];
+      p.aR = blendArm(p.aR, [0.6, 1.0, 0], e); p.aL = blendArm(p.aL, [-2.35, 0.25, 0], e); p.hL = 'open'; p.hd = -0.06 * e;
+    } else {
+      p.lL = [0.2 * e, 0, 0, 0.25 * e]; p.lR = [0.2 * e, 0, 0, 0.25 * e]; p.tsy = 1 - 0.04 * e;
+      p.aR = blendArm(p.aR, [2.5, 0.2, 0], e); p.hR = 'open'; p.aL = blendArm(p.aL, [0.5, 0.9, 0], e);
+    }
+    p.x += tr; p.hd += tr * 3; p.sweat = 1; return p;
+  },
+  jump: (c) => {   // tuck jump: knees up, arms up
+    const p = idle(c), e = backOut(c.lf / 6);
+    if (c.view === 'side') { p.lL = [1.0 * e, -1.7 * e, 0.3, 0]; p.lR = [0.8 * e, -1.5 * e, 0.3, 0]; p.lean = 0.15; p.aR = [2.4 * e, 0.3, 0]; p.aL = [2.1 * e, 0.4, 0]; }
+    else { p.lL = [0.3, 0, 0, 0.75 * e]; p.lR = [0.3, 0, 0, 0.75 * e]; p.aR = [2.5 * e, 0.3, 0]; p.aL = [2.5 * e, 0.3, 0]; }
+    p.hL = p.hR = 'open'; p.sq = 1 + 0.08 * e; return p;
+  },
+  reach: (c) => {   // one hand up (a light switch / a door handle)
+    const p = idle(c), e = backOut(c.lf / 7);
+    p.aR = blendArm(p.aR, c.view === 'side' ? [2.05, 0.15, 0] : [2.45, 0.25, 0], e); p.hR = 'open'; p.lookY = 0.012 * e; return p;
+  },
+  scared: (c) => {   // hands pulled to the chest, shaking
+    const p = idle(c), e = sm(c.lf / 6), tr = 0.008 * Math.sin(c.f * 2.3 + c.s);
+    p.aL = blendArm(p.aL, armIK(-0.02, 0.28, 1), e); p.aR = blendArm(p.aR, armIK(-0.04, 0.26, 1), e); p.tsy = 1 - 0.03 * e; p.sh = 0.02 * e;
+    p.x += tr; p.hd += 4 * tr; p.sweat = 1; return p;
   },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
 };

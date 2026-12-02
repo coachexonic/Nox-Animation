@@ -24,3 +24,10 @@ Reference code: `code/src/engine/kits/`. All sets are low-poly 3D with flat toon
 | creams / neutrals | `#f4ead6` `#f2e3c0` `#fbf3e0` `#e8d8b0` `#efe0c0` |
 | browns / wood | `#7a3b22` `#8a5a32` `#6b5240` `#4a2418` |
 Rule: orange/warm vs teal/blue complementary scheme; medium brightness; never crushed blacks; the main story object is the most detailed and brightest thing.
+
+## 3 · House at night (`kits/house/house.tsx`, `kits/house/shadow.tsx`) — ENGINE v2.1, built for `02_lights_out`
+- Dollhouse cutaway (no ceilings, no front walls; the camera stands on the +z side). Ground floor x 34.8..46.4: TV room (sofa, CRT TV, pendant lamp, wall clock set to any time, moon window, family photo) | archway | sala with a **14-step staircase** (banister, landing, upstairs door), pendant lamp, plant table.
+- Bedroom x 56.8..63.4: door that swings shut, light switch, bed with an **animated blanket** (lump, kid under it, shaking), nightstand lamp, moon window, rocket poster, toys.
+- Story-switched practical lights (`HouseState`: TV, three lamps, switch toggles) + cool moonlight spots through the windows + a dark night backdrop.
+- **The shadow**: a faceless floating dark figure (no feet, long jointed arms, drifting smoke tendrils, violet rim) + `DarkHand` (an arm out from under something).
+- Helpers: `stairY(x)` walking height on the stairs, `SWITCH`, `BED`, `STAIR` positions.

@@ -29,4 +29,8 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 | src/engine/check/* | logic checker, framing checker, hard gates |
 | src/engine/tools/* | timeline.py (voice words → timeline), sheet.py (contact sheets), align.py, sbs.py |
 
+Cloud sandbox (no GPU, no Chrome download): `VIDEO=<id> REMOTION_LOOK=full node src/engine/tools/cloud_stills.mjs <outDir> 0-600/15` renders stills with the local Chromium (~4 s per preview frame).
+Gates for another video: `VIDEO=<id> npm run gates`.
+ENGINE v2.1: story `FLOOR_AT` (solids.ts) + `LIGHT_K` (look.ts), `air` people, house kit + shadow, actions run/ready/jump/reach/scared.
+
 Light tiers: see `../references/08_PREMIUM_LIGHT.md`.

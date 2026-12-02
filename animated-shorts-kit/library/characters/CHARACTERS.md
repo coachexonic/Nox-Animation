@@ -25,6 +25,10 @@ All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark 
 | 19 | `mechanic` | Mechanic | adult man | blue cap, blue overalls over cream shirt, big arms | wide square jaw |
 | 20 | `baker` | Baker | adult woman | wavy hair, pink dress with dots, apron | round |
 
+| 21 | `junjun` | Kid in pyjamas (02_lights_out) | child | no cap, side-part hair, teal pyjama top, blue shorts, cream slippers | round, big head, small body |
+
+New actions (ENGINE v2.1): `run` (sprint), `ready` (sprinter crouch, hand back on a switch), `jump` (tuck jump, set `air: true`), `reach` (hand up), `scared` (trembling, hands to chest).
+
 ## Make your own
 Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid), main/second/accent colours, glasses, mustache, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
 

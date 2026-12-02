@@ -1,0 +1,14 @@
+[hook] Tuwing 1:30 ng madaling-araw, may karera si Junjun laban sa isang bagay na hindi pa niya nakikita.
+[ready] Patay ang TV. Tahimik ang buong bahay. Hawak ni Junjun ang switch na parang sprinter sa starting line. Alam niya ang patakaran: pagdilim, darating ito.
+[click1] Click.
+[run] Takbo! Sa likod niya, may hugis na lumabas sa dilim. Walang paa. Walang mukha. Mahahabang kamay na lumulutang.
+[sala] Dumulas siya papasok ng sala. Bukas pa ang ilaw. Ligtas. Huminto ang anino sa gilid ng dilim... at naghintay.
+[stairs] Pero labing-apat na baitang ang hagdan. At nasa ibaba lang ang switch. Sumisilip na ang anino sa pintuan.
+[click2] Click.
+[climb] Dalawang baitang kada hakbang. Lumingon siya. Mas malapit na. Tatlong baitang na lang. Dalawa. Isa.
+[room] Kwarto. Sara ang pinto. Bukas ang ilaw. Libong beses na niya itong nagawa.
+[last] Huling switch. Apat na talampakan lang ang kama. Talon, kumot, tapos. Isa... dalawa...
+[click3] Click.
+[jump] Lumipad siya. Lumapag. Nagtalukbong ng kumot. At may humila sa kanya mula sa loob.
+[shake] Gumalaw-galaw ang kumot. Tapos... tahimik.
+[end] Tatlong taon nang panalo si Junjun gabi-gabi. Ngayong gabi, nag-shortcut ang anino.
