@@ -32,6 +32,7 @@ takes.ts (camera), set.tsx (which sets/props), look.ts (story mood). Then run re
 Cloud sandbox (no GPU, no Chrome download): `VIDEO=<id> REMOTION_LOOK=full node src/engine/tools/cloud_stills.mjs <outDir> 0-600/15` renders stills with the local Chromium (~4 s per preview frame).
 Cloud **video** render: add `--browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome --gl=swangle --concurrency=1`. With software GL (swangle) and several tabs, ~10 % of frames come out tiled into 3 repeated bands (measured: 11/100 frames at concurrency 4, 0/100 at 1). Stills are not affected.
 Gates for another video: `VIDEO=<id> npm run gates`.
+English (or any) captions over the voice: write one translated line per voice sentence in `src/videos/<id>/subs_<lang>.txt`, run `python3 src/engine/tools/subs.py <id> src/videos/<id>/subs_<lang>.txt` (writes `subs.ts`). `SUBS = null` keeps captions from the voice words.
 ENGINE v2.1: story `FLOOR_AT` (solids.ts) + `LIGHT_K` (look.ts), `air` people, house kit + shadow, actions run/ready/jump/reach/scared.
 
 Light tiers: see `../references/08_PREMIUM_LIGHT.md`.

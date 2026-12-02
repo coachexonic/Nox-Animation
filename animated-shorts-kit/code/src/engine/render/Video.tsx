@@ -16,6 +16,7 @@ import {camAt, applyCam, flashAt, Cam} from '../camera/camera';
 import {Character, setCharTint} from '../chars/rig';
 import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face light (no-op in the lite tier)
 import {WORDS, CAPS} from '@story/timeline';
+import {SUBS} from '@story/subs';   // v2.1: translated captions (null = voice words)
 import {INTERIOR, LIGHT_K} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
 import {moodAt} from '../kits/grocery/store';
@@ -153,11 +154,20 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
 // ---------- captions (matched to Ricks Clips: 1-3 words, lowercase, white heavy + black outline, ~74px@1080 ascender 54px, centre 70 % height, hard swap) ----------
 const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   const t = f / 30; let ci = -1;
+  let txt: string;
+  if (SUBS) {   // translated captions: shown from start until the next chunk (or end + 0.6 s)
+    for (let i = 0; i < SUBS.length; i++) if (SUBS[i][1] <= t) ci = i;
+    if (ci < 0) return null;
+    const nx = SUBS[ci + 1] ? SUBS[ci + 1][1] : 1e9;
+    if (t > Math.min(SUBS[ci][2] + 0.6, nx)) return null;
+    txt = SUBS[ci][0].replace(/["\u201d\u201c]/g, '').toLowerCase();
+  } else {
   for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t) ci = i;
   if (ci < 0) return null;
   const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
-  const txt = WORDS.slice(a, b + 1).map((w) => w[0]).join(' ').replace(/["\u201d\u201c]/g, '').toLowerCase();
+  txt = WORDS.slice(a, b + 1).map((w) => w[0]).join(' ').replace(/["\u201d\u201c]/g, '').toLowerCase();
+  }
   const k = width / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.703, transform: 'translateY(-50%)', textAlign: 'center',
