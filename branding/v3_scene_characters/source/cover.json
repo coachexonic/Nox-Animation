@@ -1,0 +1,3 @@
+{"people":[{"who":"junjun","seed":3,"p":[39.55,0,0.45],"act":"run","expr":"shock","view":"side","dir":1,"look":-1,"pace":1.1,"lf":6}],
+ "shadow":{"p":[36.7,0,-0.3],"rise":1,"reach":1,"dir":1,"lean":0.25,"hover":0.2},"hand":null,
+ "cam":{"p":[38.1,1.05,3.9],"l":[38.1,0.95,-0.3],"fov":30,"anchor":[39.55,0.8,0.45]}}

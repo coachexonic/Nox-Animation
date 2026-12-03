@@ -196,7 +196,12 @@ export const Video: React.FC = () => {
   return <Inner f={warp(f / 30) * 30} rt={f / 30} width={width} height={height} />;
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
-  const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
+  // v2.1 POSE override (brand art / thumbnails): inputProps.pose = {people?: PersonP[], shadow?: ShadowP|null, hand?: null, cam: {p, l, fov}}
+  const pose = (getInputProps() as any).pose;
+  const st0 = stage(f), st = pose ? {...st0, people: pose.people ?? st0.people, ...('shadow' in pose ? {shadow: pose.shadow} : {}), ...('hand' in pose ? {hand: pose.hand} : {})} as typeof st0 : st0;
+  const cc0 = camAt(rt), cc = pose ? {...cc0, p: new THREE.Vector3(...pose.cam.p), l: new THREE.Vector3(...pose.cam.l), fov: pose.cam.fov, roll: 0, yaw: 0, pitch: 0, blur: 0,
+    anchor: new THREE.Vector3(...(pose.cam.anchor ?? pose.cam.l)), focus: new THREE.Vector3(...pose.cam.p).distanceTo(new THREE.Vector3(...(pose.cam.anchor ?? pose.cam.l)))} : cc0;
+  const d = useSetData(), cam = cc.p, k = moodAt(f), fl = pose ? 0 : flashAt(rt), vel = velocities(f, st);
   const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
@@ -221,7 +226,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {CAPTIONS && <Caption f={f} width={width} height={height} />}
-      {WATERMARK && <Watermark text={WATERMARK} width={width} height={height} />}
+      {WATERMARK && !pose && <Watermark text={WATERMARK} width={width} height={height} />}
     </AbsoluteFill>
   );
 };
